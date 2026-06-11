@@ -1,0 +1,46 @@
+TODO:
+
+1>U:\_Development\C++Fun\NewParser\BoostParser\parser\include\boost\parser\parser.hpp(356,34): 
+error C4308: negative integral constant converted to unsigned type
+
+2. Define all possible cases for _next_ rules
+
+1) end of statement/expression: endswitch, endif
+	ws | bp::eol | eol_comment | bp::eoi
+
+	IF-statement
+	IF-THEN-ELSEIF-ELSE-ENDIF [eoi | eol_comment | newline]
+	IF		[ws | open_bracket | eol_comment | newline]
+	THEN	[ws | open_bracket | eol_comment | newline]
+
+2) end of expression: endswitch 
+
+
+
+1. Compare 
+
+
+auto const id_with_args_def =
+	identifier >> open_bracket > argument_list > close_bracket;
+
+auto const plugin_or_extmem_withargs_def =
+	identifier >> dot > identifier > open_bracket > argument_list > close_bracket;
+
+auto const argument_list_def = (argument % comma);
+
+auto const argument_def = 
+	typespec
+	| mapped_explicit_index
+	| expr_1;
+
+
+with
+
+
+-		attr_	0x000000abf09d2d48 { size=1 }	
+std::vector<
+	std::variant<
+		std::vector<CFormulaTreeBase *>,
+		CFormulaTreeBase *
+		>,
+	> *

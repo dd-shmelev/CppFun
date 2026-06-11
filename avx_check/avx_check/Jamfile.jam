@@ -1,0 +1,3 @@
+
+exe avx_check : avx_check.cpp : <warnings>off <warnings-as-errors>off 
+	;

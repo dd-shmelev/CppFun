@@ -1,0 +1,26 @@
+# avx_check 
+
+build-project avx_check ;
+
+#exe avx_check : avx_check.cpp : <warnings>off <warnings-as-errors>off 
+#	;
+
+install dist : avx_check :
+   <variant>release:<location>dist
+   ;
+ 
+# build with the following commands:
+#
+# WINDOWS
+# b2 --toolset=msvc --build-type=complete architecture=x86 address-model=64 release
+#
+# LINUX
+# b2 --toolset=gcc --build-type=complete architecture=x86 address-model=64 release
+#
+# MACOS
+# b2 --toolset=gcc --build-type=complete architecture=arm address-model=64 release
+#
+# for Windows: <target-os>"windows"
+# for Linux: <target-os>"linux"
+# for MacOS: <target-os>"darwin" ??
+#

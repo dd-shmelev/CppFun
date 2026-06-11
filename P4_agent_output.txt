@@ -1,0 +1,25 @@
+Let me understand the code generation pipeline better to see how the PFOR loop's code is generated, particularly focusing on the thread-safety issue with array writes.
+Now let me look at how the PFOR code is actually generated:
+Let me search more specifically for the code generation visitor that generates the PFOR C++ code:
+Now let me look at the `visit(CForLoop&)` implementation which generates the PFOR code:
+Now I have a thorough understanding of the code generation pipeline. Let me look at the `EFArrayOpt` class to understand how PFOR array pre-allocation works:
+Now I have a comprehensive understanding of the entire code generation pipeline and the root cause of the crash. 
+Let me look at the generated code one more time to confirm the specific issue with the `SetElement` calls inside the PFOR lambda:
+
+Looking at the generated code in `_TDepExtForm_0000000.cpp`, inside the PFOR lambda, the following operations happen concurrently across multiple threads:
+
+1. `lv_B2.getArrayBuffer2d(lv_I1, 0, lastVal)` — this calls `Grow()` which allocates rows
+2. `lv_B4.SetElement(lv_I1, lv_J2, lv_J3, lv_J4, lv_RESULT)` — allocates sub-arrays lazily
+3. `lv_B3.SetElement(lv_I1, lv_J2, lv_J3, lv_TOT4)` — allocates sub-arrays lazily
+
+The EF array optimization (`EFArrayOpt`) only optimizes 1D and 2D arrays for the outermost PFOR loop variable (`lv_I1`). 
+Arrays `lv_B3` (3D) and `lv_B4` (4D) are **not** being pre-allocated via `getArrayBuffer` and pointer optimization — they're accessed directly 
+via `SetElement` inside the lambda.
+
+The fix needs to be in the code generation: **for PFOR loops, multi-dimensional output arrays (3D, 4D) that are written to via `SetElement` inside 
+the parallel region need to be pre-allocated before entering the parallel section**, to prevent concurrent `Grow()` / lazy allocation.
+
+Let me look at where I can add this pre-allocation in the code generator:
+Let me search for methods on ExtFormArray that could pre-allocate all sub-arrays:
+Let me look at the `Grow` method in ExtFormArray to understand the pre-allocation mechanism:
+Let me look at what's available on ExtFormArray for pre-allocation:

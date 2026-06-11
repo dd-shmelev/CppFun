@@ -1,0 +1,946 @@
+Parser 6
+.01
+OK (passed as expected)
+-----
+0.01
+OK (passed as expected)
+-----
+-0.01
+OK (passed as expected)
+-----
+1.01
+OK (passed as expected)
+-----
+1.
+OK (passed as expected)
+-----
+1
+OK (passed as expected)
+-----
+1e3
+OK (passed as expected)
+-----
+-1e-3
+OK (passed as expected)
+-----
+-.0123e100
+OK (passed as expected)
+-----
+ MAX(X,.01)
+OK (passed as expected)
+-----
+ MAX(X,0.01)
+OK (passed as expected)
+-----
+
+ MAX(TOT_LIAB_IF(t),.01)
+
+OK (passed as expected)
+-----
+
+IF t < DUR_M THEN
+  1
+ELSE IF t = MIN(DUR_M + CURR_DYN_PER, PROJ_TERM_Y * 12)
+OR (IN_LAST_MAIN_LOOP = 1 AND t = FUT_ACCUM_Y * 12) THEN
+ (IF COUNT_ITNS(t) = 1 AND MAX_NUM_ITNS > 1 THEN
+    0
+  ELSE IF ITERATION >= MAX_NUM_ITNS THEN
+    1
+  ELSE IF DIFF_TAX_TR(t) < CONVERG_TOL
+  AND DIFF_END_INV(t) < CONVERG_TOL
+  AND DIFF_VINT_DN(t) < ZERO_TOL
+  AND DIFF_MATHRES(t) < CONVERG_TOL
+  AND DIFF_TOTASST(t) < CONVERG_TOL THEN
+    1
+  ELSE
+    0)
+ELSE IF t > 0 THEN
+  IF_CONVERGED(t-1)
+ELSE
+  1 + 0 * (TOT_BS_LIABS(t) + ED_ASSETS(t) + ED_PROFIT_M(t))
+ ;forces all calculations within the goalseeking loop
+
+
+OK (passed as expected)
+-----
+
+if t < 2 then
+   CURR_DYN_START_T
+else
+   TXF(t).m + TXF_DYNCALC(t).m + XF(t).m + XF_DYNCALC(t).m + TXF_2(t-2).m + TXF_DYNCALC_2(t-2).m _
++ XF_2(t-2).m + XF_DYNCALC_2(t-2).m
+
+OK (passed as expected)
+-----
+
+IF AG_CALCTYP(asset_group) = 3 AND t = DUR_S THEN
+  WARNING("Calculation type is 3(index linked) - select the INDEX_LINKED indicator")
+ELSE IF AG_CALCTYP(asset_group) <> 1 THEN
+  0
+ELSE IF AG_RED_TRM(asset_group) < 1 THEN
+  PAR_YLD_Y_PC(1,t)
+ELSE IF AG_RED_TRM(asset_group) >= MIN(ARRAY_SIZE("sc_os_term_y"),SC_MX_YLD_OT) THEN
+  ; If redemption term >= largest value in table then
+  PAR_YLD_Y_PC(MIN(ARRAY_SIZE("sc_os_term_y"),SC_MX_YLD_OT), t)
+  ; no interpolation needed as values do not vary (from GRY_FIX_Y_PC)
+ELSE
+  PAR_YLD_Y_PC(INT(AG_RED_TRM(asset_group)), t) * (1 - FRACT(AG_RED_TRM(asset_group,t)))
+  + PAR_YLD_Y_PC(INT(AG_RED_TRM(asset_group)) + 1, t) * FRACT(AG_RED_TRM(asset_group,t))
+
+; This variable is an array which contains values for the previous (or current)
+; yield date for which there is a value in the yield table, after having interpolated
+; between redemption terms when redemption term in years is not an integer.
+
+OK (passed as expected)
+-----
+XF.MEMBER(1)
+OK (passed as expected)
+-----
+XF.MEMBER
+OK (passed as expected)
+-----
+F(3.1415)
+OK (passed as expected)
+-----
+F()
+1:2: error: Expected argument list here:
+F()
+  ^
+ERROR (failed, but expected to pass) error count: 1
+-----
+NOT NOT A
+OK (passed as expected)
+-----
+!!!!!A && B
+OK (passed as expected)
+-----
+!!!!!A+ && B
+1:8: error: Expected additive expression[<<action>>] here:
+!!!!!A+ && B
+        ^
+OK (failed as expected)
+-----
+A > B > C
+OK (passed as expected)
+-----
+A and B
+OK (passed as expected)
+-----
+A>B>C
+OK (passed as expected)
+-----
+NOT A
+OK (passed as expected)
+-----
+A AND B AND C AND D
+OK (passed as expected)
+-----
+A AND B AND C AND D AND E
+OK (passed as expected)
+-----
+A or B or C or D or E
+OK (passed as expected)
+-----
+NOT A
+OK (passed as expected)
+-----
+NOT NOT A
+OK (passed as expected)
+-----
+NOT NOT NOT A
+OK (passed as expected)
+-----
+!!!A
+OK (passed as expected)
+-----
+1+2
+OK (passed as expected)
+-----
+(a + 2)/((2+1)/2)
+OK (passed as expected)
+-----
+"a123"
+OK (passed as expected)
+-----
+a123
+OK (passed as expected)
+-----
+F()
+1:2: error: Expected argument list here:
+F()
+  ^
+ERROR (failed, but expected to pass) error count: 2
+-----
+F(1)
+OK (passed as expected)
+-----
+F(1,X1*2.5,A,B+C)
+OK (passed as expected)
+-----
+X1^Y2
+OK (passed as expected)
+-----
+1+{(2-([(1.2-1.0}])/3)*3.1415}/(0.1e07 + 1)
+OK (passed as expected)
+-----
+1/(2-3)
+OK (passed as expected)
+-----
+A and B
+OK (passed as expected)
+-----
+NOT A
+OK (passed as expected)
+-----
+NOT NOT A
+OK (passed as expected)
+-----
+-x
+OK (passed as expected)
+-----
+--x
+OK (passed as expected)
+-----
+A and not B
+OK (passed as expected)
+-----
+A<>B
+OK (passed as expected)
+-----
+A<>B AND A<=B
+OK (passed as expected)
+-----
+A=B OR A>1 AND A<10
+OK (passed as expected)
+-----
+A<>B AND A<=B OR A>=B
+OK (passed as expected)
+-----
+A<>B AND A<=B OR A>=B
+OK (passed as expected)
+-----
+A<>B OR A<=B OR A>=B
+OK (passed as expected)
+-----
+A<>B AND A<=B AND A>=B
+OK (passed as expected)
+-----
+ if t = 1 then 0  else t
+OK (passed as expected)
+-----
+if t = 1 then {if (X = 1.5) then Y else Z} else t
+OK (passed as expected)
+-----
+if t = 1
+        then 0
+        else t
+
+OK (passed as expected)
+-----
+
+if
+t
+ =
+1
+then
+0
+else
+t
+
+OK (passed as expected)
+-----
+if(t=1)then(0)else(t)
+OK (passed as expected)
+-----
+if(  t = 1  )then( 0 )else([  t ])
+OK (passed as expected)
+-----
+ifa=1 then1 else t
+OK (failed as expected)
+-----
+if a=1 then1 else t
+1:7: error: Expected THEN here:
+if a=1 then1 else t
+       ^
+OK (failed as expected)
+-----
+if a=1 then1else t
+1:7: error: Expected THEN here:
+if a=1 then1else t
+       ^
+OK (failed as expected)
+-----
+; using eol comments here...
+if t=1 then ; ...and there
+    if t=2 then
+        100
+    else
+        if t=3 then
+            200 ;two hundred
+        else
+            300;three
+;hundred
+else
+    if t= 4 then
+        400
+    else
+        500
+
+OK (passed as expected)
+-----
+switch (t) case 1: X case 2: Y case else: A endswitch
+OK (passed as expected)
+-----
+switch (VAR_0) case VAR_1: X case VAR_2: Y case else: VAR_3 endswitch
+OK (passed as expected)
+-----
+switch (C) case COLOUR.RED : X case COLOUR.GREEN: Y case else: COLOUR.BLUE endswitch
+OK (passed as expected)
+-----
+switch (N) case ARR(1) : X case ARR(2): Y case else: A endswitch
+OK (passed as expected)
+-----
+switch (t) case 1: X case 2: { switch (N) case 1: X1 case 2: Y2 case else: A3 endswitch } case else: A endswitch
+OK (passed as expected)
+-----
+switch t case 1: X case 2: Y case else A endswitch
+1:7: error: Expected an open bracket here:
+switch t case 1: X case 2: Y case else A endswitch
+       ^
+OK (failed as expected)
+-----
+switch {t} case 1 X case 2: Y case else: A endswitch
+1:18: error: Expected a colon here:
+switch {t} case 1 X case 2: Y case else: A endswitch
+                  ^
+OK (failed as expected)
+-----
+(switch (t) case {1}: X case [2]: (Y) case else: A endswitch)
+1:17: error: Expected ELSE > a colon > expression[<<action>>] | constant | id with arguments | enum element | ...[<<action>>] > a colon > expression[<<action>>] here:
+(switch (t) case {1}: X case [2]: (Y) case else: A endswitch)
+                 ^
+OK (failed as expected)
+-----
+switch( t )case 1: X   case else  :A endswitch
+OK (passed as expected)
+-----
+switch (t)
+1:11: error: Expected a list of case clauses here (end of input):
+switch (t)
+           ^
+OK (failed as expected)
+-----
+switch (t) case 1: X case 2: Y case else: A
+1:43: error: Expected ENDSWITCH here (end of input):
+switch (t) case 1: X case 2: Y case else: A
+                                           ^
+OK (failed as expected)
+-----
+switch (t) case 1: X case 2: Y case else:
+1:41: error: Expected expression here (end of input):
+switch (t) case 1: X case 2: Y case else:
+                                         ^
+OK (failed as expected)
+-----
+switcht case 1: X case 2: Y case else: A
+OK (failed as expected)
+-----
+switch (t) case 1: X 1:Y case else: A
+1:21: error: Expected ENDSWITCH here:
+switch (t) case 1: X 1:Y case else: A
+                     ^
+OK (failed as expected)
+-----
+
+switch( t )
+    case 1:
+X  ;
+    caseelse  :A;
+endswitch
+
+5:4: error: Expected ENDSWITCH here:
+    caseelse  :A;
+    ^
+OK (failed as expected)
+-----
+switch ( t ); comment
+ case 1: X;
+ case else;
+  :A endswitch
+3:6: error: Expected ELSE > a colon > expression[<<action>>] | constant | id with arguments | enum element | ...[<<action>>] > a colon > expression[<<action>>] here:
+ case else;
+      ^
+ERROR (failed, but expected to pass) error count: 3
+-----
+switch
+(
+t
+)
+ case
+ 1
+:
+ X;
+ case
+ else
+;
+  :
+A
+ endswitch
+
+OK (passed as expected)
+-----
+
+Switch(TEST_SWITCH)
+    Case 11 :
+        Switch(TEST_SWITCH)
+        CASE 11 : 1
+        CASE ELSE : 2
+        ENDSWITCH
+    Case ELSE :
+        Switch(TEST_SWITCH)
+        CASE 11 : 3
+        CASE ELSE : 4
+        ENDSWITCH
+ENDSWITCH
+
+OK (passed as expected)
+-----
+
+    SWITCH(TEST_ARRAY(1))
+    CASE 1 : 1
+    CASE ELSE : 0
+    ENDSWITCH
+
+OK (passed as expected)
+-----
+
+    SWITCH(TEST_EXT_NUM2.Test12)
+    CASE 12 : 1
+    CASE ELSE : 0
+    ENDSWITCH
+
+OK (passed as expected)
+-----
+
+    SWITCH(TEST_SWITCH)
+    CASE TEST_CASE : 1
+    CASE ELSE : 0
+    ENDSWITCH
+
+OK (passed as expected)
+-----
+SWITCH(TEST_SWITCH)CASE TEST_CASE: 1 CASE ELSE: 0 ENDSWITCH
+OK (passed as expected)
+-----
+
+    SWITCH(TEST_INPUT_TEXT)
+    CASE "Hello": "A"
+    CASE "Goodbye" : "B"
+    CASE ELSE : "C"
+    ENDSWITCH
+
+OK (passed as expected)
+-----
+SWITCH(TEST_INPUT_NUM)
+CASE 0: 0
+CASE 1 : 12
+CASE 2 : 24
+CASE 3 : 36
+CASE 4 : 48
+CASE 5 : 60
+CASE 6 : 72
+CASE 7 : 84
+CASE 8 : 96
+CASE 9 : 108
+CASE 10 : 120
+CASE 11 : 132
+CASE 12 : 144
+CASE ELSE : 156
+ENDSWITCH
+
+OK (passed as expected)
+-----
+
+    SWITCH(TEST_ARRAY(A_PROJ_BAS))
+    CASE 1: 1
+    CASE 2 : 2
+    CASE 3 : 3
+    CASE ELSE : 0
+    ENDSWITCH
+
+OK (passed as expected)
+-----
+F (1->"TEST")
+OK (passed as expected)
+-----
+ID(-1->"TEST")
+OK (passed as expected)
+-----
+ID(X->"Y")
+OK (passed as expected)
+-----
+ID ( X()->"Y" )
+1:7: error: Expected argument list here:
+ID ( X()->"Y" )
+       ^
+ERROR (failed, but expected to pass) error count: 4
+-----
+ID1(ARG1)
+OK (passed as expected)
+-----
+ID1(ARG1,2,1000)
+OK (passed as expected)
+-----
+ID1.ID2
+OK (passed as expected)
+-----
+ID1().ID2
+1:4: error: Expected argument list here:
+ID1().ID2
+    ^
+ERROR (failed, but expected to pass) error count: 5
+-----
+ID1(ARG1).ID2
+OK (passed as expected)
+-----
+ID1(ARG1,ARG2).ID2
+OK (passed as expected)
+-----
+X ( D1, D2 ) . Y
+OK (passed as expected)
+-----
+X ( D1, D2 ) . Y(t)
+OK (passed as expected)
+-----
+MLINK:OUTPUT(t)
+OK (passed as expected)
+-----
+for i := 1 to 10
+x:=i
+next
+OK (passed as expected)
+-----
+
+
+
+ for i := 1 to 10
+ a := i
+x:=x+i
+
+ next
+
+
+OK (passed as expected)
+-----
+for i := 1 to 10
+  X:=i
+
+ NEXT
+OK (passed as expected)
+-----
+for i := 1 to 10
+a := i
+next
+OK (passed as expected)
+-----
+for i := 1 to 10^j step 2
+a := i
+next
+
+OK (passed as expected)
+-----
+for i := 1 to (10^j) step 2
+a := i
+next
+
+OK (passed as expected)
+-----
+for i := 1 to (10^j)
+a := i
+next
+
+OK (passed as expected)
+-----
+for i := 1 to (10^j)
+a := i
+next
+OK (passed as expected)
+-----
+
+
+
+ for i := 1 to 10
+ a := i
+x:=x+i
+
+ next
+
+
+OK (passed as expected)
+-----
+
+
+
+ for i := 1 to 10
+ a := i x:=x+i
+
+ next
+
+
+5:8: error: Expected +a newline | eoi here:
+ a := i x:=x+i
+        ^
+OK (failed as expected)
+-----
+for i := (1) to (n+1) a := i
+next
+1:22: error: Expected a newline here:
+for i := (1) to (n+1) a := i
+                      ^
+OK (failed as expected)
+-----
+for i := (1) to (n+1)
+ a := i next
+2:10: error: Expected &(an open bracket | a whitespace2) here:
+ a := i next
+          ^
+OK (failed as expected)
+-----
+for i:=(1)to(n+1)
+a:=i
+next
+OK (passed as expected)
+-----
+for i:=1to10
+a:=i
+next
+1:10: error: Expected a whitespace or an open bracket here:
+for i:=1to10
+          ^
+OK (failed as expected)
+-----
+
+
+
+        for i := 1 to 10 step 1
+
+                a := i
+                x:=x+i
+                z:=i
+
+        next
+
+
+OK (passed as expected)
+-----
+For Each C
+    My_Array(C) := 1
+Next
+OK (passed as expected)
+-----
+For Each C
+ My_Array(C) := 1 Next
+2:20: error: Expected &(an open bracket | a whitespace2) here:
+ My_Array(C) := 1 Next
+                    ^
+OK (failed as expected)
+-----
+For Each C My_Array(C) := 1
+Next
+1:11: error: Expected a newline here:
+For Each C My_Array(C) := 1
+           ^
+OK (failed as expected)
+-----
+
+
+
+For Each C
+
+
+
+   My_Array(C) := 1
+
+
+
+Next
+
+
+OK (passed as expected)
+-----
+For Each C
+    My_Array(C) := 1
+    Var := Var+1
+Next
+OK (passed as expected)
+-----
+For Each C
+    My_Array(C) := 1
+    My_Array(C) := 100
+    for i:=0 to 10
+        x := x+i
+    next
+Next
+OK (passed as expected)
+-----
+For Each C
+    My_Array(C) := 1
+Next
+OK (passed as expected)
+-----
+For Each C
+    My_Array(C) := 1
+    If C = eRGB.GREEN Then
+      QUITLOOP
+    EndIf
+Next
+OK (passed as expected)
+-----
+
+For Each C
+    My_Array(C) := 1
+    If C = eRGB.GREEN Then
+      QUITLOOP
+    EndIf
+Next
+
+OK (passed as expected)
+-----
+DO WHILE X>Y
+    Z := Z + X
+    X := X - 1
+
+
+LOOP
+OK (passed as expected)
+-----
+DO WHILE X>Y
+    X := X - 1
+LOOP
+OK (passed as expected)
+-----
+DO WHILE X>Y
+    X := X - 1
+LOOP
+
+OK (passed as expected)
+-----
+DO WHILE X>Y
+    X := X - 1
+LOOP
+
+
+OK (passed as expected)
+-----
+DO WHILE X>Y
+    Z := Z + X
+    X := X - 1
+LOOP
+OK (passed as expected)
+-----
+
+
+DO WHILE X>Y
+
+
+
+    Z := Z + X
+    X := X - 1
+
+
+
+LOOP
+
+
+OK (passed as expected)
+-----
+DO WHILE X>Y  Z := Z + X
+    X := X - 1
+LOOP
+1:14: error: Expected a newline here:
+DO WHILE X>Y  Z := Z + X
+              ^
+OK (failed as expected)
+-----
+IF A>1 THEN
+    X := 1
+ELSEIF A=1 THEN
+       X := 10
+    ELSEIF A=0 THEN
+        X := 20
+    ELSE
+        X := 30
+  ENDIF
+
+OK (passed as expected)
+-----
+IF A>1 THEN
+    X := 1
+ELSEIF A=1 THEN
+       X := 10
+    ELSEIF A=0 THEN
+        X := 20
+  ENDIF
+
+OK (passed as expected)
+-----
+IF X>0 THEN
+    X := X - 1
+ENDIF
+OK (passed as expected)
+-----
+IF X>0 THEN
+    X := X - 1
+ELSE
+    X := X * 2
+ENDIF
+OK (passed as expected)
+-----
+
+PRINT(123)
+OK (passed as expected)
+-----
+
+PRINT("Text")
+
+OK (passed as expected)
+-----
+
+RETURN
+
+OK (passed as expected)
+-----
+
+RETURN 123
+
+OK (passed as expected)
+-----
+
+RETURN (X*Y+Z/123.45)
+
+OK (passed as expected)
+-----
+
+QuitLoop
+
+OK (passed as expected)
+-----
+
+QuitFormula
+
+OK (passed as expected)
+-----
+SWITCH (A)
+CASE 1:
+    X:=100
+    Y:=1
+    QUITFORMULA
+ENDSWITCH
+
+OK (passed as expected)
+-----
+SWITCH (SEX)
+CASE "MALE": PRINT("It is a boy!")
+CASE "FEMALE": PRINT("It is a girl!")
+CASE ELSE: PRINT("Invalid value (case else) ")
+ENDSWITCH
+
+OK (passed as expected)
+-----
+SWITCH (N)
+CASE 1:
+    PRINT("---1---")
+    SWITCH (M)
+    CASE 1:
+        X:=100
+        FOR I:=1 TO 5
+            X:=X+I
+        NEXT
+    CASE 2:
+        X:=1000
+    ENDSWITCH
+
+CASE 2:
+    PRINT("---2---")
+    SWITCH (M)
+    CASE 1:
+        X:=200
+        FOR I:=1 TO 5
+            X:=X*I
+        NEXT
+    CASE 2:
+        X:=2000
+    ENDSWITCH
+
+CASE ELSE: PRINT("Error")
+
+ENDSWITCH
+
+OK (passed as expected)
+-----
+
+
+SWITCH (M)
+CASE 1:
+    X:=100
+    FOR I:=1 TO 5
+        X:=X+I
+    NEXT
+CASE 2:
+    X:=1000
+ENDSWITCH
+
+PRINT("---2---")
+SWITCH (M)
+CASE 1:
+    X:=200
+    FOR I:=1 TO 5
+        X:=X*I
+    NEXT
+CASE 2:
+    X:=2000
+ENDSWITCH
+
+
+OK (passed as expected)
+-----
+SWITCH (N)
+CASE 1:
+    PRINT("---1---")
+    SWITCH (M)
+    CASE 1:
+        X:=100
+        FOR I:=1 TO 5
+            X:=X+I
+        NEXT
+    CASE 2:
+        X:=1000
+    ENDSWITCH
+
+CASE 2:
+    PRINT("---2---")
+    SWITCH (M)
+    CASE 1:
+        X:=200
+        FOR I:=1 TO 5
+            X:=X*I
+        NEXT
+    CASE 2:
+        X:=2000
+
+CASE ELSE: PRINT("Error")
+
+ENDSWITCH
+
+28:0: error: Expected ENDSWITCH here (end of input):
+
+^
+OK (failed as expected)
+-----
+
+Total number of errors: 5
+duration = 217730ms
+
+U:\_Development\C++Fun\x64\Debug\Parser_6.exe (process 23660) exited with code 5 (0x5).
+To automatically close the console when debugging stops, enable Tools->Options->Debugging->Automatically close the console when debugging stops.
+Press any key to close this window . . .

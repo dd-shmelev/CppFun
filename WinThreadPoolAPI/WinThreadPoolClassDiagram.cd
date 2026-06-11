@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1" GroupingSetting="Access" MembersFormat="FullSignature">
+  <Comment CommentText="Each instance of CalcTask has a reference to CalcResData object. It can access its data slice (which is defined by thread id m_id and total number of threads m_n) ">
+    <Position X="8.75" Y="11.552" Height="2.375" Width="1.315" />
+  </Comment>
+  <Comment CommentText="CalcTask::run() method should simply pass m_id and m_n to a CalcResData's method that is responsible for calculation and splitting.">
+    <Position X="10.666" Y="12.709" Height="1.063" Width="2.085" />
+  </Comment>
+  <Comment CommentText="The knowledge on how to split the calculation should be with CalcResData class. There may be different splitting methods to choose from and CalcResData is in a better position to make the decision.">
+    <Position X="5.49" Y="13.979" Height="1.333" Width="2.856" />
+  </Comment>
+  <Class Name="CalcResData">
+    <Position X="5.5" Y="10" Width="3" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAEAAIAAAAAAAAAAAAIAAAAAQCgAAAAQAAAAKA=</HashCode>
+      <FileName>WinThreadPoolAPI.cpp</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Struct Name="ThreadPool">
+    <Position X="9.5" Y="0.75" Width="4.25" />
+    <Compartments>
+      <Compartment Name="Nested Types" Collapsed="false" />
+    </Compartments>
+    <NestedTypes>
+      <Struct Name="ThreadPool::Task">
+        <TypeIdentifier>
+          <NewMemberFileName>WinThreadPoolAPI.cpp</NewMemberFileName>
+        </TypeIdentifier>
+      </Struct>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AIAAQAADAQAAiAEEAAAAAAAAAACIAAAEAQDBAAAAkAA=</HashCode>
+      <FileName>WinThreadPoolAPI.cpp</FileName>
+    </TypeIdentifier>
+  </Struct>
+  <Struct Name="MyTask2">
+    <Position X="0.5" Y="10" Width="4" />
+    <TypeIdentifier>
+      <HashCode>AAAAAgAAAAAAAAAAAAAAAAAAAAAAACAAAAAABAAAAAA=</HashCode>
+      <FileName>WinThreadPoolAPI.cpp</FileName>
+    </TypeIdentifier>
+  </Struct>
+  <Struct Name="MyTask1">
+    <Position X="2.5" Y="6" Width="5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAgAAAAAAAAQAAAAAAAAAQAAAAAQAAAAAIBAAAAA=</HashCode>
+      <FileName>WinThreadPoolAPI.cpp</FileName>
+    </TypeIdentifier>
+  </Struct>
+  <Struct Name="CalcTask">
+    <Position X="10.25" Y="10" Width="4.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAgAAAAAAAAAAAIAAAAAAQCAAAAQAAAAAAAAAAAA=</HashCode>
+      <FileName>WinThreadPoolAPI.cpp</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Field Name="m_data" />
+    </ShowAsAssociation>
+  </Struct>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

@@ -1,0 +1,38 @@
+# Simple C++ and CUDA test
+
+# test.cpp -----------------------------------
+
+#include <iostream>
+void foo(){std::cout << "Foo called" << std::endl;}
+
+# cudatest.cu --------------------------------
+
+#include <cstdio>
+void foo();
+
+__global__ void k(){
+  printf("bar called\n");}
+
+void bar(){
+  foo();
+  k<<<1,1>>>();
+  cudaDeviceSynchronize();
+}
+
+# main.cpp -----------------------------------
+
+void bar();
+
+int main(){
+  bar();
+}
+
+# g++ -fPIC -c test.cpp
+# g++ -fPIC -shared test.o -o libfinal.so
+# nvcc -shared -Xcompiler -fPIC libfinal.so cudatest.cu -o libfinalcuda.so
+# nvcc  libfinalcuda.so  main.cpp  -o test
+# ./test
+Foo called
+bar called
+
+THE END

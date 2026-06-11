@@ -1,0 +1,205 @@
+
+
+Normal FOR-loop:
+
+
+  <ProdVar isIncluded="1">
+    <Variable name="XF" description="" dataType="Number" isCumulative="0" isDynCalc="0" isDynMP="0" xMultAsNumOfPolicies="0" dynAdjName="" printedDecimalPlaces="2" accountingType="BalanceSheet" textOutput="0" />
+    <Formula type="ExtendedFormula">
+      <FormulaText><![CDATA[public i as Number
+public result(0) as Number
+
+for i := 1 to 4
+   result(i) := sin(i) + cos(i) + exp(i*0.1)
+next]]></FormulaText>
+    </Formula>
+  </ProdVar>
+
+
+Generated code:
+
+bool c_XF::_evaluate(int t, int loop)
+{
+ALIGNED_INT m_t = t; // set local m_t
+BEGIN_EXT_(v_XF)
+		{ //begin FOR-loop lv_I
+		{
+		double *pRESULT_I = lv_RESULT.getArrayBuffer(1, 4);
+		int tempFirstVal = ptint(1);
+		int lv_I = tempFirstVal;
+		for (; lv_I <= 4; ++lv_I, pRESULT_I++)
+		{
+			*pRESULT_I = ((ptsin (lv_I)+ ptcos (lv_I))+ ptexp ((((double)(lv_I) * 0.1))));
+			BreakLoop();
+		}
+		this->lv_I = lv_I;	// Store updated loop variable in EF
+		}
+		} //end FOR-loop lv_I;
+END_EXT_(v_XF)
+return true;
+} // end of c_XF::_evaluate
+
+
+Disassembly:
+
+bool c_XF::_evaluate(int t, int loop)
+{
+00007FFB2A845A30  mov         rax,rsp  
+00007FFB2A845A33  mov         qword ptr [rax+8],rbx  
+00007FFB2A845A37  mov         qword ptr [rax+10h],rbp  
+00007FFB2A845A3B  mov         qword ptr [rax+18h],rsi  
+00007FFB2A845A3F  push        rdi  
+00007FFB2A845A40  sub         rsp,140h  
+00007FFB2A845A47  movaps      xmmword ptr [rax-18h],xmm6  
+00007FFB2A845A4B  movaps      xmmword ptr [rax-28h],xmm7  
+00007FFB2A845A4F  movaps      xmmword ptr [rax-38h],xmm8  
+00007FFB2A845A54  movaps      xmmword ptr [rax-48h],xmm9  
+00007FFB2A845A59  movaps      xmmword ptr [rax-58h],xmm10  
+00007FFB2A845A5E  mov         rsi,rcx  
+ALIGNED_INT m_t = t; // set local m_t
+BEGIN_EXT_(v_XF)
+00007FFB2A845A61  mov         rax,qword ptr [rcx+38h]  
+00007FFB2A845A65  mov         rbp,qword ptr [rax+248h]  
+00007FFB2A845A6C  lea         rcx,[cg::_Definitions::v_XF (07FFB2AA77D80h)]  
+00007FFB2A845A73  mov         qword ptr [rax+248h],rcx  
+		{ //begin FOR-loop lv_I
+		{
+		double *pRESULT_I = lv_RESULT.getArrayBuffer(1, 4);
+00007FFB2A845A7A  cmp         byte ptr [rsi+0B0h],0  
+00007FFB2A845A81  jne         cg::c_XF::_evaluate+76h (07FFB2A845AA6h)  
+00007FFB2A845A83  cmp         dword ptr [rsi+0ECh],4  
+00007FFB2A845A8A  ja          cg::c_XF::_evaluate+6Ah (07FFB2A845A9Ah)  
+00007FFB2A845A8C  mov         edx,4  
+00007FFB2A845A91  lea         rcx,[rsi+60h]  
+00007FFB2A845A95  call        cce::ExtFormArray1d<double,0>::_Grow (07FFB2A814660h)  
+00007FFB2A845A9A  mov         rdi,qword ptr [rsi+0F8h]  
+00007FFB2A845AA1  jmp         cg::c_XF::_evaluate+0F7h (07FFB2A845B27h)  
+00007FFB2A845AA6  mov         ecx,dword ptr [rsi+130h]  
+00007FFB2A845AAC  sub         ecx,2  
+00007FFB2A845AAF  je          cg::c_XF::_evaluate+0DEh (07FFB2A845B0Eh)  
+00007FFB2A845AB1  sub         ecx,1  
+00007FFB2A845AB4  je          cg::c_XF::_evaluate+0BCh (07FFB2A845AECh)  
+00007FFB2A845AB6  cmp         ecx,1  
+00007FFB2A845AB9  je          cg::c_XF::_evaluate+8Fh (07FFB2A845ABFh)  
+00007FFB2A845ABB  xor         edi,edi  
+00007FFB2A845ABD  jmp         cg::c_XF::_evaluate+0F7h (07FFB2A845B27h)  
+00007FFB2A845ABF  mov         rax,qword ptr [rsi+150h]  
+00007FFB2A845AC6  movsxd      rdx,dword ptr [rsi+158h]  
+00007FFB2A845ACD  mov         rcx,qword ptr [rax+0B0h]  
+00007FFB2A845AD4  movsxd      r8,dword ptr [rsi+15Ch]  
+00007FFB2A845ADB  mov         rax,qword ptr [rcx+rdx*8]  
+00007FFB2A845ADF  movsxd      rcx,dword ptr [rsi+160h]  
+00007FFB2A845AE6  mov         rax,qword ptr [rax+r8*8]  
+00007FFB2A845AEA  jmp         cg::c_XF::_evaluate+0F3h (07FFB2A845B23h)  
+00007FFB2A845AEC  mov         rax,qword ptr [rsi+148h]  
+00007FFB2A845AF3  movsxd      rdx,dword ptr [rsi+158h]  
+00007FFB2A845AFA  mov         rax,qword ptr [rax+0A8h]  
+00007FFB2A845B01  movsxd      rcx,dword ptr [rsi+15Ch]  
+00007FFB2A845B08  mov         rax,qword ptr [rax+rdx*8]  
+00007FFB2A845B0C  jmp         cg::c_XF::_evaluate+0F3h (07FFB2A845B23h)  
+00007FFB2A845B0E  mov         rax,qword ptr [rsi+140h]  
+00007FFB2A845B15  movsxd      rcx,dword ptr [rsi+158h]  
+00007FFB2A845B1C  mov         rax,qword ptr [rax+98h]  
+		int tempFirstVal = ptint(1);
+		int lv_I = tempFirstVal;
+00007FFB2A845B23  mov         rdi,qword ptr [rax+rcx*8]  
+00007FFB2A845B27  mov         ebx,1  
+00007FFB2A845B2C  add         rdi,8  
+00007FFB2A845B30  movsd       xmm9,mmword ptr [__real@3fb999999999999a (07FFB2AA74928h)]  
+00007FFB2A845B39  movsd       xmm10,mmword ptr [__real@7ff0000000000000 (07FFB2AA74938h)]  
+00007FFB2A845B42  nop         dword ptr [rax]  
+00007FFB2A845B46  nop         word ptr [rax+rax]  
+00007FFB2A845B50  movd        xmm6,ebx  
+		{
+			*pRESULT_I = ((ptsin (lv_I)+ ptcos (lv_I))+ ptexp ((((double)(lv_I) * 0.1))));
+00007FFB2A845B54  cvtdq2pd    xmm6,xmm6  
+00007FFB2A845B58  movaps      xmm0,xmm6  
+00007FFB2A845B5B  call        sin (07FFB2AA03EFFh)  
+00007FFB2A845B60  movaps      xmm8,xmm0  
+00007FFB2A845B64  movaps      xmm0,xmm6  
+00007FFB2A845B67  call        cos (07FFB2AA03EF3h)  
+00007FFB2A845B6C  movaps      xmm7,xmm0  
+00007FFB2A845B6F  mulsd       xmm6,xmm9  
+00007FFB2A845B74  movaps      xmm0,xmm6  
+00007FFB2A845B77  call        exp (07FFB2AA03EF9h)  
+00007FFB2A845B7C  ucomisd     xmm0,xmm10  
+00007FFB2A845B81  jp          cg::c_XF::_evaluate+155h (07FFB2A845B85h)  
+00007FFB2A845B83  je          cg::c_XF::_evaluate+1BCh (07FFB2A845BECh)  
+00007FFB2A845B85  addsd       xmm7,xmm8  
+00007FFB2A845B8A  addsd       xmm7,xmm0  
+00007FFB2A845B8E  movsd       mmword ptr [rdi],xmm7  
+			BreakLoop();
+00007FFB2A845B92  cmp         byte ptr [cce::g_CancelRequested (07FFB2AAECAC8h)],0  
+00007FFB2A845B99  jne         cg::c_XF::_evaluate+1F6h (07FFB2A845C26h)  
+		for (; lv_I <= 4; ++lv_I, pRESULT_I++)
+00007FFB2A845B9F  inc         ebx  
+00007FFB2A845BA1  add         rdi,8  
+00007FFB2A845BA5  cmp         ebx,4  
+00007FFB2A845BA8  jle         cg::c_XF::_evaluate+120h (07FFB2A845B50h)  
+		}
+		this->lv_I = lv_I;	// Store updated loop variable in EF
+00007FFB2A845BAA  mov         dword ptr [rsi+58h],ebx  
+		}
+		} //end FOR-loop lv_I;
+END_EXT_(v_XF)
+00007FFB2A845BAD  mov         rax,qword ptr [rsi+38h]  
+00007FFB2A845BB1  mov         qword ptr [rax+248h],rbp  
+return true;
+00007FFB2A845BB8  mov         al,1  
+} // end of c_XF::_evaluate
+
+
+
+
+What we want to generate for PFOR:
+
+bool c_XF::_evaluate(int t, int loop)
+{
+ALIGNED_INT m_t = t; // set local m_t
+BEGIN_EXT_(v_XF)
+		{ //begin FOR-loop lv_I
+		{
+		double *pRESULT_I = lv_RESULT.getArrayBuffer(1, 4);
+
+///////////////////////////////////////////////
+		int tempFirstVal = ptint(1);
+		int lv_I = tempFirstVal;
+		for (; lv_I <= 4; ++lv_I, pRESULT_I++)
+		{
+			*pRESULT_I = ((ptsin (lv_I)+ ptcos (lv_I))+ ptexp ((((double)(lv_I) * 0.1))));
+			BreakLoop();
+		}
+		this->lv_I = lv_I;	// Store updated loop variable in EF
+///////////////////////////////////////////////
+		int tempFirstVal = ptint(1);
+		int lv_I = tempFirstVal;
+		pool.start(4);
+
+		for (; lv_I <= 4; ++lv_I, pRESULT_I++)
+		{
+			pool.enqueue(
+				[]()->int {
+				1,2,1); *pRESULT_I = ((ptsin (lv_I)+ ptcos (lv_I))+ ptexp ((((double)(lv_I) * 0.1))));
+				});
+
+
+			*pRESULT_I = ((ptsin (lv_I)+ ptcos (lv_I))+ ptexp ((((double)(lv_I) * 0.1))));
+			BreakLoop();
+		}
+		this->lv_I = lv_I;	// Store updated loop variable in EF
+///////////////////////////////////////////////
+		}
+		} //end FOR-loop lv_I;
+END_EXT_(v_XF)
+return true;
+} // end of c_XF::_evaluate
+
+
+
+
+GraphVu refactoring prompt
+https://graphvu.visualstudio.com/_git/GraphVuSuite
+
+Look at gv namespace. 
+ Refactor the core graph hierarchy so Subgraph no longer derives from Graph. Introduce an abstract gv::IGraph base (derives from Vertex and subject) and make both Graph and Subgraph derive from it.
+
